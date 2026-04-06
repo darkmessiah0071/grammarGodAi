@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GrammarGodAi — Free Grammar &amp; Spelling Fixer for Chrome</title>
+<meta name="description" content="GrammarGodAi is a free Chrome extension that instantly fixes grammar, spelling, and punctuation using AI. Paste any text and get a perfect correction in seconds."/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#0d0d1c;color:#e8e8f4;line-height:1.7}
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;border-bottom:1px solid #252550;
+  background:#131328;position:sticky;top:0;z-index:50}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-ico{width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,#f0c040,#d4a020);
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.nav-name{font-size:16px;font-weight:700;color:#f0c040}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:13px;color:#9090c0;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#f0c040}
+.btn-cws{padding:7px 16px;background:linear-gradient(135deg,#f0c040,#d4a020);
+  color:#0d0d1c;font-size:13px;font-weight:700;border-radius:7px;
+  text-decoration:none;transition:opacity .2s}
+.btn-cws:hover{opacity:.88;color:#0d0d1c}
+/* HERO */
+.hero{text-align:center;padding:72px 20px 60px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(240,192,64,.07) 0%,transparent 70%)}
+.hero-badge{display:inline-block;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.8px;
+  background:rgba(240,192,64,.1);color:#f0c040;
+  border:1px solid rgba(240,192,64,.3);border-radius:20px;
+  padding:4px 14px;margin-bottom:20px}
+.hero h1{font-size:42px;font-weight:800;line-height:1.15;margin-bottom:16px;
+  background:linear-gradient(135deg,#f0c040,#fff 60%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:#9090c0;max-width:540px;margin:0 auto 32px}
+.hero-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-primary{padding:13px 28px;background:linear-gradient(135deg,#f0c040,#d4a020);
+  color:#0d0d1c;font-size:15px;font-weight:700;border-radius:10px;
+  text-decoration:none;transition:opacity .2s,transform .15s;
+  box-shadow:0 4px 20px rgba(240,192,64,.3)}
+.cta-primary:hover{opacity:.9;transform:translateY(-1px);color:#0d0d1c}
+.cta-sec{padding:13px 28px;background:transparent;color:#9090c0;
+  font-size:15px;font-weight:600;border-radius:10px;
+  border:1px solid #303065;text-decoration:none;transition:border-color .2s,color .2s}
+.cta-sec:hover{border-color:#f0c040;color:#f0c040}
+/* FEATURES */
+.section{padding:60px 40px;max-width:960px;margin:0 auto}
+.section-title{font-size:28px;font-weight:800;color:#f0c040;
+  text-align:center;margin-bottom:8px}
+.section-sub{font-size:15px;color:#6868a0;text-align:center;margin-bottom:40px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.feat{background:#131328;border:1px solid #252550;border-radius:12px;
+  padding:20px;transition:border-color .2s}
+.feat:hover{border-color:#303065}
+.feat-ico{font-size:26px;margin-bottom:10px}
+.feat-title{font-size:15px;font-weight:700;color:#e8e8f4;margin-bottom:6px}
+.feat-desc{font-size:13px;color:#7070a0;line-height:1.6}
+/* PRICING */
+.pricing-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:16px;max-width:760px;margin:0 auto}
+.price-card{background:#131328;border:1px solid #252550;border-radius:12px;
+  padding:24px 20px;text-align:center;transition:border-color .2s,transform .15s}
+.price-card:hover{border-color:#303065;transform:translateY(-2px)}
+.price-card.pop{border-color:#d4a020;background:rgba(240,192,64,.05)}
+.price-name{font-size:12px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.6px;color:#9090c0;margin-bottom:8px}
+.price-val{font-size:28px;font-weight:800;color:#f0c040}
+.price-val small{font-size:13px;font-weight:400;color:#6868a0}
+.price-tag{font-size:10px;background:#f0c040;color:#0d0d1c;
+  border-radius:3px;padding:2px 7px;font-weight:700;
+  display:inline-block;margin:8px 0}
+.price-features{list-style:none;font-size:13px;color:#7070a0;margin-top:12px;text-align:left}
+.price-features li{padding:3px 0}
+.price-features li::before{content:'✓ ';color:#3dd68c}
+/* SUPPORT */
+.support-box{background:#131328;border:1px solid #252550;border-radius:12px;
+  padding:32px;text-align:center;max-width:600px;margin:0 auto}
+.support-box h3{font-size:20px;font-weight:700;color:#f0c040;margin-bottom:10px}
+.support-box p{font-size:14px;color:#7070a0;margin-bottom:20px}
+.support-box a{color:#6090ff;text-decoration:none}
+.support-box a:hover{text-decoration:underline}
+/* FOOTER */
+footer{border-top:1px solid #252550;padding:24px 40px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  background:#131328}
+.footer-left{font-size:12px;color:#6868a0}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:#6868a0;text-decoration:none}
+.footer-links a:hover{color:#f0c040}
+@media(max-width:600px){
+  nav{padding:12px 20px}
+  .hero h1{font-size:28px}
+  .section{padding:40px 20px}
+  footer{flex-direction:column;align-items:flex-start;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-ico">✍️</div>
+    <span class="nav-name">GrammarGodAi</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#support">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://chromewebstore.google.com/detail/dpoondaakkdjemddbbjpgkbemfnnofmj"
+       target="_blank" class="btn-cws">Add to Chrome — Free</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">AI-Powered Grammar Fixer</div>
+  <h1>Write Better.<br/>Instantly.</h1>
+  <p>Paste any text into GrammarGodAi and get a perfectly corrected version in seconds. Grammar, spelling, punctuation — all fixed with one click.</p>
+  <div class="hero-cta">
+    <a href="https://chromewebstore.google.com/detail/dpoondaakkdjemddbbjpgkbemfnnofmj"
+       target="_blank" class="cta-primary">Add to Chrome — It's Free</a>
+    <a href="#features" class="cta-sec">See Features</a>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-title">Everything You Need</div>
+  <div class="section-sub">Built for speed, clarity, and real writing improvement</div>
+  <div class="features">
+    <div class="feat">
+      <div class="feat-ico">✦</div>
+      <div class="feat-title">Instant Grammar Fixing</div>
+      <div class="feat-desc">Paste any text and correct all grammar, spelling, punctuation, and capitalization errors in one click.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🎨</div>
+      <div class="feat-title">6 Writing Tones</div>
+      <div class="feat-desc">Rewrite text in Original, Formal, Casual, Professional, Concise, or Persuasive tone to fit any context.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🔍</div>
+      <div class="feat-title">Visual Diff View</div>
+      <div class="feat-desc">See exactly what changed with colour-coded highlights. Every correction is categorised as Spelling, Grammar, Punctuation, or Style.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📋</div>
+      <div class="feat-title">Fix &amp; Copy</div>
+      <div class="feat-desc">Fix your text and copy it to the clipboard in a single click. Ready to paste anywhere immediately.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📊</div>
+      <div class="feat-title">Writing Analytics</div>
+      <div class="feat-desc">Every fix shows word count, reading grade level, estimated read time, and a breakdown of correction types.</div>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">⏱</div>
+      <div class="feat-title">History &amp; Stats</div>
+      <div class="feat-desc">Your last 20 fixes are saved locally. Track your total corrections, day streak, and tone usage in the Stats tab.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" style="padding-top:20px">
+  <div class="section-title">Simple Pricing</div>
+  <div class="section-sub">Start free. Upgrade when you need more.</div>
+  <div class="pricing-wrap">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-val">$0<small>/forever</small></div>
+      <ul class="price-features">
+        <li>10 fixes per day</li>
+        <li>Up to 3,000 characters</li>
+        <li>Original tone</li>
+        <li>Correction history</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Monthly</div>
+      <div class="price-val">$4.99<small>/mo</small></div>
+      <ul class="price-features">
+        <li>Unlimited fixes</li>
+        <li>Up to 15,000 characters</li>
+        <li>All 6 writing tones</li>
+        <li>Full analytics</li>
+      </ul>
+    </div>
+    <div class="price-card pop">
+      <div class="price-name">Yearly</div>
+      <div class="price-val">$39.99<small>/yr</small></div>
+      <div class="price-tag">BEST VALUE — SAVE 33%</div>
+      <ul class="price-features">
+        <li>Unlimited fixes</li>
+        <li>Up to 15,000 characters</li>
+        <li>All 6 writing tones</li>
+        <li>Priority AI processing</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Lifetime</div>
+      <div class="price-val">$89.99<small> once</small></div>
+      <ul class="price-features">
+        <li>Pay once, use forever</li>
+        <li>Up to 15,000 characters</li>
+        <li>All future tones included</li>
+        <li>Priority AI processing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support" style="padding-top:20px">
+  <div class="section-title">Support</div>
+  <div class="section-sub">We're here to help</div>
+  <div class="support-box">
+    <h3>Need help with GrammarGodAi?</h3>
+    <p>If you're experiencing an issue with the extension, have a feature request, or need help with your subscription, reach out and we'll get back to you promptly.</p>
+    <p>Email: <a href="mailto:imdarkmessiah007@gmail.com">imdarkmessiah007@gmail.com</a></p>
+    <br/>
+    <p style="font-size:13px;color:#6868a0">
+      To manage or cancel your subscription, visit
+      <a href="https://extensionpay.com/extension/grammargodai---free-grammar--spell-fixer/paid-users/manage" target="_blank">
+        your ExtensionPay account
+      </a>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">&copy; 2025 GrammarGodAi. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="#support">Support</a>
+    <a href="https://chromewebstore.google.com/detail/dpoondaakkdjemddbbjpgkbemfnnofmj" target="_blank">Chrome Web Store</a>
+  </div>
+</footer>
+
+</body>
+</html>
