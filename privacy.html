@@ -35,7 +35,7 @@ a:hover{text-decoration:underline}
   </div>
 
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: June 2025</div>
+  <div class="updated">Last updated: 29 December 2026</div>
 
   <h2>Overview</h2>
   <p>GrammarGodAi is a Chrome extension that corrects grammar, spelling, and punctuation in text submitted by the user. This Privacy Policy explains what data is collected, how it is used, and how it is protected.</p>
@@ -44,34 +44,34 @@ a:hover{text-decoration:underline}
   <p>GrammarGodAi collects and stores the following data <strong>locally on your device only</strong>, using Chrome's built-in <code>chrome.storage.local</code> API:</p>
   <ul>
     <li>Your daily fix count (reset every 24 hours)</li>
-    <li>Your correction history (last 20 fixes, stored locally)</li>
+    <li>Your correction history (last 25 fixes, stored locally)</li>
     <li>Lifetime usage statistics (total fixes, total corrections, day streak)</li>
     <li>Tone preference usage counts</li>
-    <li>Review reward status and expiry timestamp</li>
     <li>Installation timestamp</li>
+    <li>A cached copy of your subscription status (plan name and renewal/cancellation date), kept only as a signal to re-check your plan; Premium is granted only after a live check with ExtensionPay</li>
   </ul>
-  <p>None of this data is transmitted to any external server operated by GrammarGodAi or its developer.</p>
+  <p>None of this data is transmitted to any server operated by GrammarGodAi or its developer.</p>
 
   <h2>Text You Submit</h2>
-  <p>Text that you paste into the extension is processed using <strong>Chrome's built-in Gemini Nano AI model</strong>, which runs locally on your device. Your text is not sent to any external AI server by this extension. Chrome's built-in AI is subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
+  <p>Text that you paste into the extension is corrected <strong>on your device</strong>: with Chrome's built-in Gemini Nano AI model when your device supports it, or with the extension's own built-in rule-based engine otherwise. Your text stays on your device and is not sent to any server by this extension. Chrome's built-in AI is subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
 
-  <h2>Payment Data</h2>
-  <p>Premium subscriptions are handled by <strong>ExtensionPay</strong> (extensionpay.com), a third-party payment processor. When you choose to upgrade, you are directed to ExtensionPay's secure payment page. GrammarGodAi does not collect, store, or have access to your payment card details. Please review <a href="https://extensionpay.com/privacy" target="_blank">ExtensionPay's Privacy Policy</a> for details on how they handle payment data.</p>
-  <p>To verify your subscription status, the extension makes a request to the ExtensionPay API using your Chrome extension ID as an anonymous identifier. No personal information is transmitted in this request.</p>
+  <h2>Payment Data &amp; ExtensionPay</h2>
+  <p>Premium subscriptions and purchases are handled by <strong>ExtensionPay</strong> (extensionpay.com), a third-party service that uses <strong>Stripe</strong> to process payments. GrammarGodAi does not collect, store, or have access to your payment card details. Please review <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe Privacy Policy (payment processor for ExtensionPay)</a> for how they handle payment data.</p>
+  <p>To check your subscription status, the extension contacts the ExtensionPay API. ExtensionPay generates a <strong>subscription API key</strong> for your installation, which the extension sends to identify your purchase. The key is not your name or email address, but ExtensionPay can link it to the email you use at checkout. Your pasted text is never part of these requests.</p>
+  <p>ExtensionPay data (the API key and installation date) is stored using Chrome's <code>chrome.storage.sync</code> API, so it may sync between your signed-in Chrome browsers via your Google account. If sync is unavailable, it is stored locally using <code>chrome.storage.local</code>. ExtensionPay also keeps a copy of your subscription record in the same storage.</p>
 
   <h2>Permissions Used</h2>
   <ul>
-    <li><strong>storage</strong> — Stores usage data, history, and stats locally on your device.</li>
+    <li><strong>storage</strong> — Stores usage data, history, stats, and subscription status on your device (and ExtensionPay's key via chrome.storage.sync).</li>
     <li><strong>alarms</strong> — Resets your daily fix counter at midnight UTC without requiring the extension to be open.</li>
-    <li><strong>clipboardRead / clipboardWrite</strong> — Used only when you click "Fix &amp; Copy" to write the corrected text to your clipboard.</li>
-    <li><strong>host_permissions (extensionpay.com)</strong> — Allows the extension to contact ExtensionPay to verify your subscription status.</li>
+    <li><strong>host_permissions and content script (extensionpay.com)</strong> — Allows the extension to contact ExtensionPay to verify your subscription status. A small content script runs only on extensionpay.com pages so the payment-confirmation page can tell the extension that you have paid. The extension does not run on any other website and does not read web pages.</li>
   </ul>
 
   <h2>Data Sharing</h2>
-  <p>We do not sell, rent, or share your personal data with any third parties for marketing or analytics purposes. The only external service contacted is ExtensionPay, solely for subscription verification.</p>
+  <p>We do not sell, rent, or share your personal data with any third parties for marketing or analytics purposes. The only external services involved are ExtensionPay and its payment processor Stripe, solely to verify subscriptions and process payments.</p>
 
   <h2>Data Retention and Deletion</h2>
-  <p>All locally stored data can be cleared at any time by removing the extension from Chrome. Uninstalling GrammarGodAi permanently deletes all locally stored data from your device.</p>
+  <p>Locally stored data is deleted when you uninstall GrammarGodAi. Data held by ExtensionPay (such as your purchase record) is retained under ExtensionPay's own policy; contact them or us to ask for it to be removed.</p>
 
   <h2>Children's Privacy</h2>
   <p>GrammarGodAi is not directed at children under the age of 13. We do not knowingly collect personal information from children.</p>
@@ -83,14 +83,14 @@ a:hover{text-decoration:underline}
   <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:imdarkmessiah007@gmail.com">imdarkmessiah007@gmail.com</a></p>
 
   <div class="footer">
-    &copy; 2025 GrammarGodAi &mdash; <a href="index.html">Home</a>
+    &copy; 2026 GrammarGodAi &mdash; <a href="index.html">Home</a>
   </div>
 </div>
 
   <section style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(128,128,128,0.25);">
     <h2>Trader Details &amp; Terms of Service</h2>
     <p><strong>GrammarGodAi</strong> is operated by <strong>Cabling Gods Limited</strong> (Company No. 17291267), Registered office: 200 Cumberland Road, London E13 8LT, United Kingdom. Contact: <a href="mailto:imdarkmessiah007@gmail.com">imdarkmessiah007@gmail.com</a>.</p>
-    <p>For subscription cancellation instructions (via ExtensionPay / Stripe) and UK 14-day cooling-off &amp; refund details, please see our <a href="terms.html">Terms of Service</a>.</p>
+    <p>To cancel, click <strong>Manage / Cancel Subscription</strong> inside the extension. For cancellation instructions and UK 14-day cooling-off &amp; refund details, please see our <a href="terms.html">Terms of Service</a>.</p>
   </section>
 
   <footer style="margin-top:32px;padding-top:16px;border-top:1px solid rgba(128,128,128,0.25);font-size:0.85em;opacity:0.85;">
