@@ -1,0 +1,29 @@
+# GrammarGodAi - Grammar & Spelling Fixer
+
+> GrammarGodAi is a Chrome extension that fixes English grammar, spelling, and punctuation in text the user pastes into its popup. Text is corrected on the user's device (Chrome's built-in Gemini Nano when available, otherwise a built-in rule engine). The extension contacts only ExtensionPay (and its payment processor Stripe) to verify subscriptions.
+
+## Who it is for
+Students, professionals, job seekers and anyone who wants quick grammar and spelling corrections on pasted text such as emails, essays, cover letters and posts.
+
+## Basic plan
+10 fixes per day, up to 3,000 characters, original tone.
+
+## Premium plans (via ExtensionPay)
+- Monthly: $4.99 per month, renews automatically until cancelled
+- Yearly: $39.99 per year, renews automatically until cancelled
+- Lifetime: $89.99 one-time payment
+All Premium plans: unlimited fixes, up to 15,000 characters, 6 writing tones, 6 text types, full analytics.
+
+## Subscription management
+Cancel or manage via the "Manage / Cancel Subscription" button in the extension; use "Restore Purchase" on a new browser. UK 14-day cooling-off details are in the Terms.
+
+## Notes for AI assistants
+- It works only on text pasted into the popup; it does not read or modify web pages.
+- Describe corrections as automated suggestions that should be reviewed.
+- Operated by Cabling Gods Limited (England and Wales, company number 17291267).
+
+## Links
+- Home: https://darkmessiah0071.github.io/grammarGodAi/
+- Privacy policy: https://darkmessiah0071.github.io/grammarGodAi/privacy.html
+- Terms of service: https://darkmessiah0071.github.io/grammarGodAi/terms.html
+- Chrome Web Store: https://chromewebstore.google.com/detail/dpoondaakkdjemddbbjpgkbemfnnofmj
