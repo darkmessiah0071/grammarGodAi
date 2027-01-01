@@ -1,6 +1,6 @@
 # GrammarGodAi - Grammar & Spelling Fixer
 
-> GrammarGodAi is a Chrome extension that fixes English grammar, spelling, and punctuation in text the user pastes into its popup. Text is corrected on the user's device (Chrome's built-in Gemini Nano when available, otherwise a built-in rule engine). The extension contacts only ExtensionPay (and its payment processor Stripe) to verify subscriptions.
+> GrammarGodAi is a Chrome extension that fixes English grammar, spelling, and punctuation in text the user pastes into its popup. Text is corrected on the user's device (Chrome's built-in Gemini Nano when available, otherwise a built-in rule engine). The extension contacts ExtensionPay (and its payment processor Stripe) to verify subscriptions. If you subscribe monthly or yearly, the email address you enter and your consent details are sent to julianoosthuizen.com for the subscription confirmation.
 
 ## Who it is for
 Students, professionals, job seekers and anyone who wants quick grammar and spelling corrections on pasted text such as emails, essays, cover letters and posts.
